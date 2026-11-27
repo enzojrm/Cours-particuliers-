@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enzo Jerome — Cours Particuliers Sciences &amp; Info | Mines Saint-Étienne &amp; Nancy</title>
+  <meta name="description" content="Cours particuliers de Maths, Physique-Chimie et Informatique du Collège à la Prépa (CPGE) à 15€/h. Présentiel sur Nancy et alentours ou à distance. Objectif : autonomie en 2 mois." />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-950: #071120;
+      --navy-900: #0B192C;
+      --navy-800: #132847;
+      --blue-600: #1D4ED8;
+      --blue-500: #2563EB;
+      --cyan-500: #0EA5E9;
+      --cyan-400: #38BDF8;
+      --emerald-500: #10B981;
+      --amber-500: #F59E0B;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-light: #E2E8F0;
+      --shadow-sm: 0 4px 12px rgba(11, 25, 44, 0.05);
+      --shadow-md: 0 12px 30px rgba(11, 25, 44, 0.08);
+      --shadow-lg: 0 20px 45px rgba(11, 25, 44, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Motif géométrique subtil en arrière-plan */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy-900);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.desktop-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav.desktop-nav a:hover {
+      color: var(--blue-600);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-600), var(--cyan-500));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.18);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-800);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy-900);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-600);
+      background: #F1F5F9;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--navy-900);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      position: relative;
+      padding: 64px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.04) 55%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--blue-600);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.13;
+      color: var(--navy-900);
+      margin-bottom: 20px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--blue-600), var(--cyan-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .hero-lead strong {
+      color: var(--navy-900);
+    }
+
+    /* Highlights rapides */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .metric-value span {
+      color: var(--blue-600);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* Carte Profil Hero */
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      padding: 2px;
+      background: linear-gradient(145deg, rgba(37,99,235,0.35), rgba(14,165,233,0.1), rgba(226,232,240,0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-wrapper {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid #EFF6FF;
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.12);
+      background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info h2 {
+      font-size: 1.35rem;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-600);
+      margin-bottom: 6px;
+    }
+
+    .profile-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Bandeau Logos des Écoles */
+    .schools-showcase {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .schools-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .schools-logos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .school-logo-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .school-logo-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-500);
+    }
+
+    .school-logo-box img {
+      max-height: 46px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .school-fallback {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .school-fallback small {
+      display: block;
+      font-weight: 500;
+      color: var(--blue-600);
+      font-size: 0.68rem;
+    }
+
+    /* Boutons CVs */
+    .cv-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cv-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #EFF6FF;
+      color: var(--navy-900);
+      border: 1px solid #BFDBFE;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .cv-btn:hover {
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--blue-600);
+    }
+
+    .quick-contact-bar {
+      border-top: 1px dashed var(--border-light);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F8FAFC;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .contact-row a {
+      color: var(--navy-900);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .copy-mini-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:hover {
+      background: #EFF6FF;
+    }
+
+    /* ==================== SECTIONS GÉNÉRALES ==================== */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 52px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-600);
+      background: #EFF6FF;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      color: var(--navy-900);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ==================== MÉTHODE AUTONOMIE 2 MOIS ==================== */
+    .method-section {
+      background: var(--navy-900);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-section .section-header h2 {
+      color: #ffffff;
+    }
+
+    .method-section .section-header p {
+      color: #CBD5E1;
+    }
+
+    .method-section .section-eyebrow {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan-400);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--cyan-400);
+    }
+
+    .step-week {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan-400);
+      background: rgba(14, 165, 233, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .autonomy-banner {
+      margin-top: 38px;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.45), rgba(14, 165, 233, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .autonomy-banner p {
+      font-size: 1.02rem;
+      color: #F1F5F9;
+      max-width: 740px;
+    }
+
+    /* ==================== MATIÈRES & SIMULATEUR ==================== */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .subject-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #EFF6FF;
+      color: var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .subject-card h3 {
+      font-size: 1.25rem;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .subject-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .level-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--navy-800);
+    }
+
+    /* Simulateur interactif de programme */
+    .simulator-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .sim-controls label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+
+    .sim-controls label:first-child {
+      margin-top: 0;
+    }
+
+    .sim-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+      background: #F8FAFC;
+      cursor: pointer;
+    }
+
+    .sim-result {
+      background: linear-gradient(145deg, #F0F9FF, #EFF6FF);
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .sim-badge {
+      display: inline-block;
+      background: var(--blue-600);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sim-result h4 {
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .sim-result p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .sim-price-tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid #BAE6FD;
+      padding-top: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .sim-price-tag span {
+      font-size: 1.4rem;
+      color: var(--blue-600);
+    }
+
+    /* ==================== PARCOURS & CREDIBILITÉ ==================== */
+    .credibility-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+    }
+
+    .edu-timeline {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-item {
+      position: relative;
+      padding-left: 24px;
+      padding-bottom: 22px;
+      border-left: 2px solid #BFDBFE;
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .edu-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 3px #DBEAFE;
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--blue-600);
+      font-weight: 600;
+    }
+
+    .edu-item h4 {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      margin: 2px 0 4px;
+    }
+
+    .edu-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .pedagogy-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-card h4 {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== RENDEZ-VOUS & DÉPÔT DE DOCUMENTS ==================== */
+    .action-hub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .hub-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hub-card-header {
+      margin-bottom: 22px;
+    }
+
+    .hub-card-header h3 {
+      font-size: 1.4rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .hub-card-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Onglets RDV */
+    .rdv-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .rdv-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .rdv-tab.active {
+      background: #ffffff;
+      color: var(--blue-600);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Emplacement réservé Calendly / Cal.com */
+    .calendar-placeholder-box {
+      border: 2px dashed #93C5FD;
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .calendar-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #DBEAFE;
+      color: var(--blue-600);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-placeholder-box h4 {
+      font-size: 1.1rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .calendar-placeholder-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .slot-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .slot-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .slot-item strong {
+      display: block;
+      color: var(--navy-900);
+    }
+
+    .slot-item span {
+      color: var(--emerald-500);
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    /* Formulaire de dépôt de documents élèves */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+      background: #F8FAFC;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      background: #ffffff;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Zone Dropzone fichiers */
+    .file-dropzone {
+      border: 2px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .file-dropzone:hover, .file-dropzone.dragover {
+      border-color: var(--blue-600);
+      background: #EFF6FF;
+    }
+
+    .file-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dropzone-icon {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .dropzone-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+      display: block;
+    }
+
+    .dropzone-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .file-selected-badge {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--navy-900);
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--navy-950);
+      color: #94A3B8;
+      padding: 44px 0 28px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan-400);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* ==================== ANIMATION LÉGÈRE (TOUJOURS VISIBLE PAR DÉFAUT) ==================== */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0.92;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeSlideUp 0.55s ease both;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .simulator-box,
+      .credibility-grid,
+      .action-hub {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav.desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .timeline-grid,
+      .hero-metrics,
+      .form-row-2,
+      .cv-links-grid,
+      .slot-preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rdv-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-actions .btn-outline {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge">EJ</div>
+        <div class="brand-text">
+          <strong>Enzo Jerome</strong>
+          <span>Élève Ingénieur · Mines Saint-Étienne &amp; Nancy</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#methode">Objectif 2 mois</a>
+        <a href="#matieres">Matières &amp; Niveaux</a>
+        <a href="#parcours">Parcours &amp; Écoles</a>
+        <a href="#espace-rdv">Prendre RDV</a>
+        <a href="#espace-eleves">Dépôt de devoirs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#espace-eleves" class="btn btn-outline">Déposer un devoir</a>
+        <a href="#espace-rdv" class="btn btn-primary">Réserver (15 €/h)</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+
+      <!-- Colonne Gauche : Proposition de valeur -->
+      <div class="reveal">
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          Créneaux ouverts · Nancy &amp; alentours ou à distance
+        </div>
+
+        <h1>
+          Devenez <span class="text-gradient">100 % autonome</span> en sciences d'ici <span class="text-gradient">2 mois</span>.
+        </h1>
+
+        <p class="hero-lead">
+          Cours particuliers de <strong>Mathématiques, Physique-Chimie et Informatique</strong> (Collège jusqu'à CPGE) et <strong>aide aux devoirs à distance</strong> à <strong>15 €/heure</strong>. Mon objectif n'est pas de vous rendre dépendant d'un prof, mais de vous donner votre propre méthode de travail pour que vous n'ayez plus besoin de moi.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <span class="metric-value">15 €<span>/h</span></span>
+            <span class="metric-label">Tarif unique · Sans engagement</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">2 <span>mois</span></span>
+            <span class="metric-label">Cap fixé vers l'autonomie</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">Collège <span>→</span> CPGE</span>
+            <span class="metric-label">Présentiel (Nancy) &amp; Visio</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#espace-rdv" class="btn btn-primary">
+            📅 Réserver un premier créneau
+          </a>
+          <a href="#espace-eleves" class="btn btn-navy">
+            📎 Envoyer un exercice / devoir
+          </a>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Carte Profil, Écoles & CVs -->
+      <aside class="profile-card reveal">
+        <div class="profile-top">
+          <div class="avatar-wrapper">
+            <!-- Place ta photo sous le nom "photo-enzo.jpg" dans le même dossier que index.html -->
+            <img src="photo-enzo.jpg" alt="Photo d'Enzo Jerome" onerror="this.style.display='none'; this.parentElement.textContent='EJ';">
+          </div>
+          <div class="profile-info">
+            <h2>Enzo Jerome</h2>
+            <div class="profile-role">Élève Ingénieur · Ex-CPGE Scientifique</div>
+            <div class="profile-loc">📍 Nancy &amp; agglo · 💻 Visio France</div>
+          </div>
+        </div>
+
+        <!-- Logos des Écoles Prestigieuses -->
+        <div class="schools-showcase">
+          <div class="schools-caption">Formation Grande École d'Ingénieurs</div>
+          <div class="schools-logos">
+            <div class="school-logo-box">
+              <!-- Place le logo sous le nom "logo-mines-st-etienne.png" -->
+              <img src="logo-mines-st-etienne.png" alt="Logo Mines Saint-Étienne"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <div class="school-fallback" style="display:none;">
+                Mines Saint-Étienne
+                <small>Institut Mines-Télécom</small>
+              </div>
+            </div>
+            <div class="school-logo-box">
+              <!-- Place le logo sous le nom "logo-mines-nancy.png" -->
+              <img src="logo-mines-nancy.png" alt="Logo Mines Nancy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <div class="school-fallback" style="display:none;">
+                Mines Nancy
+                <small>Alliance Artem</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Liens vers les 2 CVs -->
+        <div class="cv-links-grid">
+          <!-- Place tes deux PDF dans le même dossier : cv-technique.pdf et cv-etudiant.pdf -->
+          <a href="cv-technique.pdf" target="_blank" rel="noopener" class="cv-btn" title="Ouvrir le CV Ingénieur / Technique">
+            📄 CV Technique (PDF)
+          </a>
+          <a href="cv-etudiant.pdf" target="_blank" rel="noopener" class="cv-btn" title="Ouvrir le CV Non Technique / Parcours">
+            📋 CV Parcours (PDF)
+          </a>
+        </div>
+
+        <!-- Coordonnées directes -->
+        <div class="quick-contact-bar">
+          <div class="contact-row">
+            <span>✉️ <a href="mailto:enzo.jerome@etu.emse.fr" id="emailText">enzo.jerome@etu.emse.fr</a></span>
+            <button type="button" class="copy-mini-btn" onclick="copyText('enzo.jerome@etu.emse.fr', this)">Copier</button>
+          </div>
+          <div class="contact-row">
+            <span>📞 <a href="tel:+33773245015">07 73 24 50 15</a></span>
+            <button type="button" class="copy-mini-btn" onclick="copyText('07 73 24 50 15', this)">Copier</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ==================== MÉTHODE : L'OBJECTIF 2 MOIS ==================== -->
+  <section id="methode" class="method-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Ma Philosophie Pédagogique</span>
+        <h2>Mon but : que vous n'ayez plus besoin de moi d'ici 2 mois</h2>
+        <p>
+          Un bon cours particulier ne consiste pas à faire les exercices à la place de l'élève. Ensemble, nous construisons <strong>votre propre système de travail</strong> pour débloquer vos réflexes scientifiques durablement.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="step-card reveal">
+          <span class="step-week">Semaines 1 &amp; 2</span>
+          <h3>1. Diagnostic &amp; Déblocage</h3>
+          <p>Identification rapide des lacunes de base, remise en confiance et déblocage immédiat sur les chapitres en cours et les prochains contrôles.</p>
+        </div>
+
+        <div class="step-card reveal">
+          <span class="step-week">Semaines 3 &amp; 4</span>
+          <h3>2. Votre Boîte à Outils</h3>
+          <p>Création de votre méthode sur-mesure : comment ficher efficacement, décortiquer un énoncé complexe et repérer les questions classiques.</p>
+        </div>
+
+        <div class="step-card reveal">
+          <span class="step-week">Semaines 5 &amp; 6</span>
+          <h3>3. Entraînement Guidé</h3>
+          <p>Passage progressif à l'autonomie : l'élève résout seul face à l'obstacle en verbalisant son raisonnement, j'interviens uniquement comme filet de sécurité.</p>
+        </div>
+
+        <div class="step-card reveal">
+          <span class="step-week">Semaines 7 &amp; 8</span>
+          <h3>4. Envol &amp; Autonomie</h3>
+          <p>Validation des acquis en conditions d'examen. Vous maîtrisez votre organisation, savez corriger vos erreurs et pouvez continuer sans accompagnement.</p>
+        </div>
+      </div>
+
+      <div class="autonomy-banner reveal">
+        <p>
+          <strong>Besoin d'un coup de pouce ponctuel ?</strong> Je propose également de l'<strong>aide aux devoirs à distance</strong> (déblocage sur un DM, relecture de code Python, préparation d'une colle ou d'un DS) toujours au tarif unique de <strong>15 €/h</strong>.
+        </p>
+        <a href="#espace-rdv" class="btn btn-primary">Planifier une séance</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MATIÈRES, NIVEAUX & SIMULATEUR ==================== -->
+  <section id="matieres">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Domaines d'intervention</span>
+        <h2>Matières enseignées &amp; niveaux accompagnés</h2>
+        <p>Issu des classes préparatoires scientifiques et élève ingénieur aux Mines, j'accompagne chaque profil avec rigueur et clarté.</p>
+      </div>
+
+      <div class="subjects-grid">
+        <div class="subject-card reveal">
+          <div class="subject-icon">∑</div>
+          <h3>Mathématiques</h3>
+          <p>Logique, analyse, algèbre, probabilités et géométrie. Apprendre à rédiger rigoureusement et à trouver l'idée clé face à un problème.</p>
+          <div class="level-pills">
+            <span class="level-pill">Collège (Brevet)</span>
+            <span class="level-pill">Seconde</span>
+            <span class="level-pill">1ère / Term Spé Maths</span>
+            <span class="level-pill">Maths Expertes</span>
+            <span class="level-pill">CPGE Scientifique</span>
+          </div>
+        </div>
+
+        <div class="subject-card reveal">
+          <div class="subject-icon">⚛️</div>
+          <h3>Physique-Chimie</h3>
+          <p>Mécanique, électricité, thermodynamique, optique et chimie des solutions. Comprendre le sens physique derrière les équations.</p>
+          <div class="level-pills">
+            <span class="level-pill">Collège</span>
+            <span class="level-pill">Lycée Général</span>
+            <span class="level-pill">Spé Physique-Chimie</span>
+            <span class="level-pill">Prépa MPSI / PCSI / PTSI</span>
+          </div>
+        </div>
+
+        <div class="subject-card reveal">
+          <div class="subject-icon">&lt;/&gt;</div>
+          <h3>Informatique &amp; Python</h3>
+          <p>Algorithmique, programmation Python, langage C, structures de données et logique numérique. Idéal pour la NSI et l'informatique de prépa.</p>
+          <div class="level-pills">
+            <span class="level-pill">Initiation Code</span>
+            <span class="level-pill">Spé NSI (1ère / Term)</span>
+            <span class="level-pill">Python CPGE (IPT / ITC)</span>
+            <span class="level-pill">Bases C / SQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulateur interactif d'accompagnement -->
+      <div class="simulator-box reveal">
+        <div class="sim-controls">
+          <span class="section-eyebrow">Simulateur express</span>
+          <h3 style="font-size: 1.4rem; color: var(--navy-900); margin-bottom: 8px;">Estimez votre feuille de route sur 2 mois</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">Sélectionnez votre profil pour voir l'approche recommandée :</p>
+
+          <label for="simLevel">Niveau actuel de l'élève</label>
+          <select id="simLevel" class="sim-select" onchange="updateSimulator()">
+            <option value="college">Collège (4ème / 3ème — Brevet)</option>
+            <option value="lycee" selected>Lycée (Seconde, Première, Terminale)</option>
+            <option value="cpge">Classes Préparatoires (CPGE) / Post-Bac</option>
+          </select>
+
+          <label for="simGoal">Objectif prioritaire</label>
+          <select id="simGoal" class="sim-select" onchange="updateSimulator()">
+            <option value="methode" selected>Acquérir une méthode de travail &amp; devenir autonome</option>
+            <option value="rattrapage">Combler des lacunes et remonter la moyenne</option>
+            <option value="devoirs">Aide aux devoirs à distance &amp; préparation DS</option>
+          </select>
+
+          <label for="simFormat">Format souhaité</label>
+          <select id="simFormat" class="sim-select" onchange="updateSimulator()">
+            <option value="distanciel">À distance (Visio + tableau interactif)</option>
+            <option value="presentiel">En présentiel (Nancy &amp; agglomération)</option>
+          </select>
+        </div>
+
+        <div class="sim-result" id="simResultBox">
+          <span class="sim-badge" id="simBadge">Plan Autonomie · 8 semaines</span>
+          <h4 id="simTitle">Cap Autonomie Lycée — 1h30 / semaine</h4>
+          <p id="simDesc">
+            Mise en place de fiches méthodes actives, entraînement sur sujets types Bac et acquisition d'une routine de révision hebdomadaire pour gagner 3 à 4 points durablement.
+          </p>
+          <div class="sim-price-tag">
+            <div>Tarif transparent (sans engagement)</div>
+            <span id="simPrice">15 € / heure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARCOURS & CRÉDIBILITÉ ==================== -->
+  <section id="parcours" style="background: #F1F5F9;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Parcours Académique</span>
+        <h2>La rigueur des grandes écoles au service de votre progression</h2>
+        <p>Un parcours scientifique exigeant entre Nancy et Saint-Étienne, complété par une expérience concrète de terrain en pédagogie et accompagnement.</p>
+      </div>
+
+      <div class="credibility-grid">
+        <div class="edu-timeline reveal">
+          <h3 style="font-size: 1.25rem; color: var(--navy-900); margin-bottom: 20px;">Formation &amp; Diplômes</h3>
+
+          <div class="edu-item">
+            <span class="edu-year">2024 — 2027</span>
+            <h4>École Nationale Supérieure des Mines de Saint-Étienne &amp; Mines Nancy</h4>
+            <p>Cycle Ingénieur en Microélectronique, Informatique, Intelligence Artificielle et Data Science. Formation d'excellence reconnue pour sa rigueur scientifique.</p>
+          </div>
+
+          <div class="edu-item">
+            <span class="edu-year">2021 — 2024</span>
+            <h4>Classes Préparatoires aux Grandes Écoles (CPGE Scientifique)</h4>
+            <p>Lycée Henri Loritz (Nancy) — Mathématiques intensives, Physique-Chimie et Informatique. Maîtrise des méthodes de travail à haute efficacité.</p>
+          </div>
+
+          <div class="edu-item">
+            <span class="edu-year">2017 — 2020</span>
+            <h4>Baccalauréat Scientifique (Mention)</h4>
+            <p>Lycée Henri Poincaré (Nancy) — Spécialités Mathématiques, Physique et Biologie.</p>
+          </div>
+        </div>
+
+        <div class="pedagogy-highlights reveal">
+          <div class="highlight-card">
+            <h4>🤝 Pédagogie éprouvée &amp; patience</h4>
+            <p>6 mois d'accompagnement bénévole contre la fracture numérique : j'ai appris à vulgariser des notions techniques complexes et à m'adapter au rythme de chaque personne sans jamais juger.</p>
+          </div>
+
+          <div class="highlight-card">
+            <h4>🧭 Méthodologie issue de la Prépa</h4>
+            <p>En CPGE, on apprend vite que travailler plus ne suffit pas : il faut travailler mieux. Je transmets ces techniques d'organisation, de mémorisation et de résolution de problèmes dès le collège et le lycée.</p>
+          </div>
+
+          <div class="highlight-card">
+            <h4>💻 Outils numériques modernes</h4>
+            <p>Pour les cours et l'aide aux devoirs à distance : tableau blanc numérique partagé, envoi de corrigés annotés en PDF et suivi régulier entre deux séances.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRISE DE RDV & DÉPÔT DE DOCUMENTS ==================== -->
+  <section id="espace-rdv">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Réservation &amp; Espace Élèves</span>
+        <h2>Réservez un créneau ou déposez vos documents</h2>
+        <p>Choisissez votre créneau de cours (présentiel sur Nancy ou visio) et envoyez-moi vos exercices ou contrôles à l'avance pour que la séance soit 100 % efficace.</p>
+      </div>
+
+      <div class="action-hub">
+
+        <!-- BLOC 1 : PRISE DE RENDEZ-VOUS (EMPLACEMENT RÉSERVÉ CALENDLY / CAL.COM) -->
+        <div class="hub-card reveal">
+          <div class="hub-card-header">
+            <h3>📅 Prendre rendez-vous (15 €/h)</h3>
+            <p>Sélectionnez le format qui vous convient. Premier échange de 15 min offert pour faire le point sur vos objectifs.</p>
+          </div>
+
+          <div class="rdv-tabs" role="tablist">
+            <button type="button" class="rdv-tab active" onclick="switchRdvTab('distanciel', this)">💻 À distance</button>
+            <button type="button" class="rdv-tab" onclick="switchRdvTab('presentiel', this)">📍 Nancy (Présentiel)</button>
+            <button type="button" class="rdv-tab" onclick="switchRdvTab('devoirs', this)">⚡ Aide devoirs</button>
+          </div>
+
+          <!-- =====================================================================
+               EMPLACEMENT RÉSERVÉ : CALENDLY / CAL.COM
+               Une fois ton compte créé sur Calendly.com ou Cal.com :
+               Remplace le bloc <div class="calendar-placeholder-box"> ci-dessous
+               par le code d'intégration (widget inline) fourni par Calendly !
+               ===================================================================== -->
+          <div class="calendar-placeholder-box" id="calendarWidgetContainer">
+            <span class="calendar-status-pill" id="rdvModeBadge">💻 Cours particulier en visio · 15 €/h</span>
+            <h4 id="rdvModeTitle">Planning en ligne — Cours à distance</h4>
+            <p id="rdvModeDesc">
+              Séance interactive en visio avec partage d'écran et tableau blanc numérique. Disponible en semaine (soir) et le week-end.
+            </p>
+
+            <div class="slot-preview-grid">
+              <div class="slot-item">
+                <strong>Lundi – Vendredi</strong>
+                <span>17h30 – 21h00 · Créneaux ouverts</span>
+              </div>
+              <div class="slot-item">
+                <strong>Samedi – Dimanche</strong>
+                <span>09h00 – 19h00 · Créneaux ouverts</span>
+              </div>
+            </div>
+
+            <!-- Bouton direct en attendant le branchement de l'iframe Calendly -->
+            <a id="directBookingMailto"
+               href="mailto:enzo.jerome@etu.emse.fr?subject=Demande%20de%20RDV%20Cours%20Particuliers%20(15%E2%82%AC%2Fh)&body=Bonjour%20Enzo%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20cr%C3%A9neau%20de%20cours%20particulier.%0A-%20Niveau%20%3A%20%0A-%20Mati%C3%A8re(s)%20%3A%20%0A-%20Format%20(Distanciel%20%2F%20Pr%C3%A9sentiel%20Nancy)%20%3A%20%0A-%20Disponibilit%C3%A9s%20souhait%C3%A9es%20%3A%20%0A%0AMerci%20!"
+               class="btn btn-primary" style="width: 100%;">
+              Réserver un créneau par e-mail (réponse rapide)
+            </a>
+            <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 10px; margin-bottom: 0;">
+              Ou par SMS / appel direct au <strong>07 73 24 50 15</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- BLOC 2 : DÉPÔT DE DOCUMENTS ÉLÈVES -->
+        <div class="hub-card reveal" id="espace-eleves">
+          <div class="hub-card-header">
+            <h3>📎 Espace Élèves · Dépôt de documents</h3>
+            <p>Déposez un sujet de devoir maison, la photo d'un exercice bloquant ou un fichier Python avant votre séance.</p>
+          </div>
+
+          <!-- =====================================================================
+               EMPLACEMENT RÉSERVÉ : FORMSPREE / GETFORM (POUR RECEVOIR LES FICHIERS SUR GITHUB PAGES)
+               1. Crée un formulaire gratuit sur https://formspree.io
+               2. Remplace "VOTRE_ID_FORMSPREE" dans l'attribut action ci-dessous par ton vrai code
+               ===================================================================== -->
+          <form id="studentDocForm"
+                action="https://formspree.io/f/VOTRE_ID_FORMSPREE"
+                method="POST"
+                enctype="multipart/form-data">
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="studentName">Prénom &amp; Nom *</label>
+                <input type="text" id="studentName" name="nom" class="form-control" placeholder="Ex: Camille Martin" required>
+              </div>
+              <div class="form-group">
+                <label for="studentContact">E-mail ou Téléphone *</label>
+                <input type="text" id="studentContact" name="contact" class="form-control" placeholder="camille@email.fr / 06..." required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="studentLevel">Niveau *</label>
+                <select id="studentLevel" name="niveau" class="form-control" required>
+                  <option value="">Choisir un niveau...</option>
+                  <option value="Collège">Collège (6e - 3e)</option>
+                  <option value="Seconde">Lycée — Seconde</option>
+                  <option value="Première">Lycée — Première</option>
+                  <option value="Terminale">Lycée — Terminale</option>
+                  <option value="CPGE">Prépa Scientifique (CPGE)</option>
+                  <option value="Autre">Autre / Post-Bac</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="studentSubject">Matière *</label>
+                <select id="studentSubject" name="matiere" class="form-control" required>
+                  <option value="Mathématiques">Mathématiques</option>
+                  <option value="Physique-Chimie">Physique-Chimie</option>
+                  <option value="Informatique / Python">Informatique / Python</option>
+                  <option value="Aide aux devoirs générale">Aide aux devoirs générale</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="studentMessage">Consigne ou question précise</label>
+              <textarea id="studentMessage" name="message" rows="2" class="form-control" placeholder="Ex: Je bloque sur l'exercice 3 du DM de maths pour jeudi..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Document à déposer (PDF, Photo JPG/PNG, fichier .py, ZIP)</label>
+              <div class="file-dropzone" id="dropzone">
+                <input type="file" id="studentFile" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.py,.zip,.doc,.docx">
+                <span class="dropzone-icon">☁️</span>
+                <span class="dropzone-title">Cliquez ou glissez votre fichier ici</span>
+                <span class="dropzone-sub">PDF, photo de cahier ou script Python (max 10 Mo)</span>
+              </div>
+              <div class="file-selected-badge" id="fileSelectedBadge"></div>
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width: 100%;">
+              Envoyer le document à Enzo
+            </button>
+
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>Enzo Jerome — Cours Particuliers &amp; Méthodologie</strong>
+          <span>Élève Ingénieur Mines Saint-Étienne &amp; Mines Nancy · 15 €/h · Nancy &amp; Distanciel</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="mailto:enzo.jerome@etu.emse.fr">enzo.jerome@etu.emse.fr</a>
+          <a href="tel:+33773245015">07 73 24 50 15</a>
+          <a href="cv-technique.pdf" target="_blank" rel="noopener">CV Technique</a>
+          <a href="cv-etudiant.pdf" target="_blank" rel="noopener">CV Parcours</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Enzo Jerome. Tous droits réservés.</span>
+        <span>Objectif : 100 % autonome d'ici 2 mois.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS INTERACTIFS ==================== -->
+  <script>
+    // 1. Copie rapide des coordonnées
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(function() {
+        var original = btn.textContent;
+        btn.textContent = 'Copié !';
+        btn.style.background = '#DCFCE7';
+        btn.style.color = '#166534';
+        setTimeout(function() {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1800);
+      });
+    }
+
+    // 2. Simulateur dynamique de feuille de route (2 mois)
+    function updateSimulator() {
+      var level = document.getElementById('simLevel').value;
+      var goal = document.getElementById('simGoal').value;
+      var format = document.getElementById('simFormat').value;
+
+      var badge = document.getElementById('simBadge');
+      var title = document.getElementById('simTitle');
+      var desc = document.getElementById('simDesc');
+
+      var formatLabel = format === 'presentiel' ? 'Présentiel (Nancy & alentours)' : 'À distance (Visio)';
+
+      if (goal === 'devoirs') {
+        badge.textContent = 'Aide ponctuelle · ' + formatLabel;
+        title.textContent = 'Séance Déblocage & Aide aux Devoirs — À la carte';
+        desc.textContent = 'Envoi de votre exercice en amont, résolution guidée étape par étape et explication des astuces clés pour réussir votre devoir maison ou préparer un contrôle.';
+        return;
+      }
+
+      if (level === 'college') {
+        badge.textContent = 'Plan Autonomie Collège · 2 mois · ' + formatLabel;
+        title.textContent = 'Cap Brevet & Confiance — 1h à 1h30 / semaine';
+        desc.textContent = 'Reprise des bases en calcul et raisonnement scientifique, apprentissage de l’organisation des révisions et mise en place de réflexes simples pour travailler seul sans stress.';
+      } else if (level === 'lycee') {
+        badge.textContent = 'Plan Autonomie Lycée · 2 mois · ' + formatLabel;
+        title.textContent = goal === 'rattrapage'
+          ? 'Remise à niveau & Méthode Lycée — 1h30 à 2h / semaine'
+          : 'Cap Autonomie Lycée — 1h30 / semaine';
+        desc.textContent = 'Création de fiches méthodes actives, entraînement sur sujets types Bac / spécialités (Maths, Physique, NSI) et acquisition d’une routine autonome durable.';
+      } else {
+        badge.textContent = 'Plan Intensif CPGE · 2 mois · ' + formatLabel;
+        title.textContent = 'Efficacité Prépa & Concours — 2h / semaine';
+        desc.textContent = 'Méthodologie issue de mon parcours CPGE : analyse rapide d’énoncés, rédaction rigoureuse, entraînement aux colles et gestion du temps face aux problèmes longs.';
+      }
+    }
+
+    // 3. Onglets dynamiques de prise de rendez-vous
+    function switchRdvTab(mode, btn) {
+      document.querySelectorAll('.rdv-tab').forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      btn.classList.add('active');
+
+      var badge = document.getElementById('rdvModeBadge');
+      var title = document.getElementById('rdvModeTitle');
+      var desc = document.getElementById('rdvModeDesc');
+      var mailto = document.getElementById('directBookingMailto');
+
+      if (mode === 'distanciel') {
+        badge.textContent = '💻 Cours particulier en visio · 15 €/h';
+        title.textContent = 'Planning en ligne — Cours à distance';
+        desc.textContent = 'Séance interactive en visio avec partage d’écran et tableau blanc numérique. Disponible en semaine (soir) et le week-end.';
+        mailto.href = "mailto:enzo.jerome@etu.emse.fr?subject=RDV%20Cours%20%C3%A0%20Distance%20(15%E2%82%AC%2Fh)&body=Bonjour%20Enzo%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20cours%20%C3%A0%20distance.%0A-%20Niveau%20%3A%20%0A-%20Mati%C3%A8re%20%3A%20%0A-%20Cr%C3%A9neaux%20souhait%C3%A9s%20%3A%20";
+      } else if (mode === 'presentiel') {
+        badge.textContent = '📍 Présentiel Nancy & agglo · 15 €/h';
+        title.textContent = 'Planning en ligne — À domicile (Nancy & alentours)';
+        desc.textContent = 'Déplacement sur Nancy, Vandœuvre, Laxou, Villers-lès-Nancy, Saint-Max et communes proches pour un accompagnement en face-à-face.';
+        mailto.href = "mailto:enzo.jerome@etu.emse.fr?subject=RDV%20Cours%20Pr%C3%A9sentiel%20Nancy%20(15%E2%82%AC%2Fh)&body=Bonjour%20Enzo%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20cours%20en%20pr%C3%A9sentiel%20sur%20Nancy%20%2F%20alentours.%0A-%20Commune%20%3A%20%0A-%20Niveau%20%3A%20%0A-%20Mati%C3%A8re%20%3A%20%0A-%20Cr%C3%A9neaux%20souhait%C3%A9s%20%3A%20";
+      } else {
+        badge.textContent = '⚡ Aide aux devoirs à distance · 15 €/h';
+        title.textContent = 'Créneau Express — Aide aux devoirs & DS';
+        desc.textContent = 'Idéal pour débloquer un DM, relire un programme Python ou réviser un contrôle ciblé à distance. Déposez votre sujet à droite !';
+        mailto.href = "mailto:enzo.jerome@etu.emse.fr?subject=Aide%20aux%20devoirs%20%C3%A0%20distance%20(15%E2%82%AC%2Fh)&body=Bonjour%20Enzo%2C%0A%0AJ'ai%20besoin%20d'aide%20sur%20un%20devoir%20%C3%A0%20distance.%0A-%20Niveau%20%3A%20%0A-%20Mati%C3%A8re%20%3A%20%0A-%20Date%20limite%20du%20devoir%20%3A%20";
+      }
+    }
+
+    // 4. Gestion interactive de la zone de dépôt de fichiers
+    var dropzone = document.getElementById('dropzone');
+    var fileInput = document.getElementById('studentFile');
+    var fileBadge = document.getElementById('fileSelectedBadge');
+    var docForm = document.getElementById('studentDocForm');
+    var formFeedback = document.getElementById('formFeedback');
+
+    fileInput.addEventListener('change', function() {
+      if (fileInput.files.length > 0) {
+        var f = fileInput.files[0];
+        var sizeKB = Math.round(f.size / 1024);
+        fileBadge.style.display = 'block';
+        fileBadge.textContent = '✅ Fichier prêt : ' + f.name + ' (' + sizeKB + ' Ko)';
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach(function(evt) {
+      dropzone.addEventListener(evt, function(e) {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(function(evt) {
+      dropzone.addEventListener(evt, function() {
+        dropzone.classList.remove('dragover');
+      });
+    });
+
+    // Interception intelligente si l'ID Formspree n'est pas encore configuré
+    docForm.addEventListener('submit', function(e) {
+      var actionUrl = docForm.getAttribute('action');
+      if (actionUrl.indexOf('VOTRE_ID_FORMSPREE') !== -1) {
+        e.preventDefault();
+        var name = document.getElementById('studentName').value;
+        var level = document.getElementById('studentLevel').value;
+        var subject = document.getElementById('studentSubject').value;
+        var msg = document.getElementById('studentMessage').value;
+        var fileName = fileInput.files.length > 0 ? fileInput.files[0].name : 'Aucun fichier joint';
+
+        var mailSubject = encodeURIComponent('[Dépôt Devoir] ' + subject + ' - ' + level + ' (' + name + ')');
+        var mailBody = encodeURIComponent(
+          'Bonjour Enzo,\n\n' +
+          'Nom : ' + name + '\n' +
+          'Niveau : ' + level + '\n' +
+          'Matière : ' + subject + '\n' +
+          'Fichier mentionné : ' + fileName + '\n\n' +
+          'Message :\n' + msg
+        );
+
+        formFeedback.style.display = 'block';
+        formFeedback.innerHTML =
+          '<strong>Demande préparée pour Enzo !</strong><br>' +
+          'Le formulaire en ligne est en cours de raccordement. Cliquez ci-dessous pour ouvrir directement votre messagerie pré-remplie (pensez à glisser votre fichier <em>' + fileName + '</em> en pièce jointe) :<br><br>' +
+          '<a href="mailto:enzo.jerome@etu.emse.fr?subject=' + mailSubject + '&body=' + mailBody + '" ' +
+          'class="btn btn-primary" style="padding: 8px 14px; font-size: 0.84rem;">' +
+          '✉️ Finaliser l\'envoi par e-mail</a>';
+      }
+    });
+
+    // 5. Menu mobile rapide
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('espace-rdv').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
